@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "strategy-lab": {
+      "command": "docker",
+      "args": ["run", "--rm", "-i", "-v", "strategy-lab-data:/data", "ghcr.io/algebrainx/strategy-lab", "mcp"]
+    }
+  }
+}

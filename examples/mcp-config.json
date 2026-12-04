@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "strategy-lab": {
+      "command": "python",
+      "args": ["-m", "stratlab", "mcp"],
+      "cwd": "/absolute/path/to/strategy-lab",
+      "env": { "STRATLAB_DATA_DIR": "/absolute/path/to/strategy-lab/data" }
+    }
+  }
+}
