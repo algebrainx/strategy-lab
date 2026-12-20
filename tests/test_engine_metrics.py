@@ -135,6 +135,18 @@ class MetricsTests(unittest.TestCase):
         dd = (0.1 ** 2 / 4) ** 0.5
         self.assertAlmostEqual(m["sortino"], mean / dd * 2)
 
+    def test_calmar_and_ulcer_index(self):
+        eq = [100, 110, 99, 99, 120]
+        m = metrics.compute(eq, [], [0, 1, 1, 1, 1], [10, 11, 9, 9, 12], periods_per_year=4)
+        self.assertAlmostEqual(m["calmar"], m["cagr"] / 0.1)
+        dd = [0, 0, 99 / 110 - 1, 99 / 110 - 1, 0]
+        self.assertAlmostEqual(m["ulcer_index"], (sum(d * d for d in dd) / 5) ** 0.5)
+
+    def test_calmar_none_without_drawdown_and_ulcer_zero(self):
+        m = metrics.compute([100, 101, 102, 103], [], [1] * 4)
+        self.assertIsNone(m["calmar"])
+        self.assertEqual(m["ulcer_index"], 0.0)
+
     def test_trade_stats(self):
         trades = [{"pnl": 50}, {"pnl": -20}, {"pnl": 30}, {"pnl": -10}]
         m = metrics.compute([1, 2, 3], trades, [1, 1, 1])

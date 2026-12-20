@@ -196,7 +196,7 @@ function detail(id){
   $("dt").textContent=c.title+" - "+c.symbol;
   $("dm").textContent=c.family+" | "+c.range[0]+" to "+c.range[1]+" | SYNTHETIC data ("+c.source+")";
   var rows=[["Total return",pct(m.total_return)],["Buy & hold (gross)",pct(m.buy_hold_return)],["CAGR",pct(m.cagr)],["Volatility (ann.)",pct(m.volatility)],
-    ["Sharpe (rf=0)",num(m.sharpe)],["Sortino (rf=0)",num(m.sortino)],["Max drawdown","-"+pct(m.max_drawdown)],["Longest drawdown",m.max_drawdown_duration_bars+" bars"],
+    ["Sharpe (rf=0)",num(m.sharpe)],["Sortino (rf=0)",num(m.sortino)],["Calmar",num(m.calmar)],["Max drawdown","-"+pct(m.max_drawdown)],["Ulcer index",pct(m.ulcer_index)],["Longest drawdown",m.max_drawdown_duration_bars+" bars"],
     ["Trades",m.trades],["Win rate",pct(m.win_rate,0)],["Profit factor",num(m.profit_factor)],["Exposure",pct(m.exposure,0)]];
   var t='<table>'+rows.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("")+'</table>';
   var ps=Object.keys(c.params).map(function(k){return '<tr><th>'+esc(k)+'</th><td>'+esc(c.params[k])+'</td></tr>'}).join("")||'<tr><td>no parameters</td></tr>';

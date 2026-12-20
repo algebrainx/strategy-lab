@@ -4,6 +4,8 @@ import math
 METRIC_NOTES = (
     "Sharpe and Sortino use a risk-free rate of 0 and annualise with sqrt(periods_per_year). "
     "CAGR compounds over (bars-1)/periods_per_year years. Max drawdown is a positive fraction of the peak. "
+    "Calmar is CAGR divided by max drawdown (null when either is undefined or the drawdown is zero). "
+    "Ulcer index is the root mean square of the drawdown fractions over all bars. "
     "Buy & hold is the gross close-to-close return (no costs). Profit factor is null when there are no losing trades."
 )
 
@@ -35,16 +37,20 @@ def compute(equity, trades=None, positions=None, closes=None, periods_per_year=2
     for d in dd:
         cur = cur + 1 if d < 0 else 0
         longest = max(longest, cur)
+    cagr = (equity[-1] / equity[0]) ** (1.0 / years) - 1.0 if years > 0 and equity[-1] > 0 else None
+    max_dd = -min(dd)
     wins = [t["pnl"] for t in trades if t["pnl"] > 0]
     losses = [t["pnl"] for t in trades if t["pnl"] <= 0]
     gl = -sum(l for l in losses)
     m.update(
         total_return=total,
-        cagr=(equity[-1] / equity[0]) ** (1.0 / years) - 1.0 if years > 0 and equity[-1] > 0 else None,
+        cagr=cagr,
         volatility=sd * ann,
         sharpe=(mean / sd * ann) if sd > 0 else 0.0,
         sortino=(mean / dd_dev * ann) if dd_dev > 0 else 0.0,
-        max_drawdown=-min(dd),
+        max_drawdown=max_dd,
+        calmar=(cagr / max_dd) if cagr is not None and max_dd > 0 else None,
+        ulcer_index=math.sqrt(sum(d * d for d in dd) / len(dd)),
         max_drawdown_duration_bars=longest,
         trades=len(trades),
         win_rate=(len(wins) / len(trades)) if trades else None,

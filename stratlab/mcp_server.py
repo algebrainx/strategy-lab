@@ -46,7 +46,7 @@ TOOLS = [
     {"name": "optimize_strategy", "description": "Grid search with in-sample/out-of-sample split, or walk-forward. Results are prone to overfitting.",
      "inputSchema": _schema(dict({"strategy": {"type": "string"}, "grid": {"type": "object", "description": "param -> list of values; default = strategy grid"},
                                   "walk_forward": {"type": "boolean", "default": False}, "split": {"type": "number", "default": 0.7},
-                                  "objective": {"type": "string", "enum": ["sharpe", "sortino", "total_return"], "default": "sharpe"},
+                                  "objective": {"type": "string", "enum": ["sharpe", "sortino", "calmar", "total_return"], "default": "sharpe"},
                                   "train_bars": {"type": "integer", "default": 250}, "test_bars": {"type": "integer", "default": 60}},
                                  **_DATA_PROPS, **_COST_PROPS), ["strategy"])},
     {"name": "generate_gallery", "description": "Write the static HTML strategy gallery (synthetic data) to a file inside the data directory.",

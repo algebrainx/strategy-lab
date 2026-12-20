@@ -16,7 +16,7 @@ OVERFIT_WARNING = (
     "optimistic by construction (overfitting / data mining). Out-of-sample results are one more look at "
     "the same history, not a forecast. Do not trade on this."
 )
-OBJECTIVES = ("sharpe", "sortino", "total_return")
+OBJECTIVES = ("sharpe", "sortino", "calmar", "total_return")
 
 
 def segment_metrics(result, data, a, b, ppy=252):

@@ -163,7 +163,7 @@ The optimiser selects parameters using in-sample bars only (tested by corrupting
 
 - Synthetic demo data has no relation to real markets; real data brings splits, dividends, gaps, survivorship bias and more, none of which are handled.
 - Fills at the next open with a flat bps slippage ignore liquidity, spread dynamics, partial fills, borrow costs, funding and taxes. No intrabar order simulation beyond ATR stops.
-- Daily-bar assumptions: metrics annualise with 252 periods per year (`--periods-per-year` to change). Sharpe/Sortino use a risk-free rate of 0.
+- Daily-bar assumptions: metrics annualise with 252 periods per year (`--periods-per-year` to change). Sharpe/Sortino use a risk-free rate of 0. Calmar = CAGR / max drawdown; ulcer index = RMS of the drawdown fractions.
 - Buy & hold in the comparison is gross close-to-close (no costs); the `buy_and_hold` strategy includes costs and enters at the second bar's open.
 - Optimiser windows reuse one full-history run per parameter set; windows therefore start with warmed-up indicators and carried position state, and trades are attributed by entry bar.
 - Single instrument, single position, no portfolio logic.
